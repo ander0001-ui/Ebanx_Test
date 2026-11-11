@@ -10,11 +10,11 @@ API simples para gerenciar contas bancárias com depósitos, saques e transferê
 ## Como executar
 
 ```bash
-cd Vendas_Mais1
+cd Ebanx
 
 dotnet restore
 
-dotnet run --project Vendas_Mais1/Vendas_Mais1.csproj
+dotnet run --project Ebanx/Ebanx.csproj
 ```
 
 A API fica disponível em:
@@ -33,8 +33,8 @@ A API fica disponível em:
 ## Testes
 
 ```bash
-cd Vendas_Mais1
-dotnet test Vendas_Mais1.Tests/Vendas_Mais1.Tests.csproj --nologo
+cd Ebanx
+dotnet test Ebanx.Tests/Ebanx.Tests.csproj --nologo
 ```
 
 Os testes cobrem criação de conta, depósitos, saques, saldo insuficiente e transferências.

@@ -1,0 +1,72 @@
+@page
+@model Ebanx.Pages.IndexModel
+@{
+    ViewData["Title"] = "Comparação de Vendas";
+}
+
+<h2>Comparar vendas: Mais1 x Stone</h2>
+
+<form method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    <div>
+        <label for="Sheet1">Arquivo Mais1 (CSV):</label>
+        <input type="file" id="Sheet1" name="Sheet1" accept=".csv" />
+    </div>
+    <div>
+        <label for="Sheet2">Arquivo Stone (CSV):</label>
+        <input type="file" id="Sheet2" name="Sheet2" accept=".csv" />
+    </div>
+    <div>
+        <button type="submit">Comparar</button>
+    </div>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+    <div class="success-panel">@Model.SuccessMessage</div>
+}
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="error-panel">@Model.ErrorMessage</div>
+}
+
+@if (Model.Result != null)
+{
+    <section class="result-panel">
+        <h3>Resultado da comparação</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Modalidade</th>
+                    <th>Planilha 1</th>
+                    <th>Planilha 2</th>
+                    <th>Diferença</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.Result.Rows)
+                {
+                    <tr>
+                        <td>@row.Modalidade</td>
+                        <td>@row.Sheet1Value.ToString("C2")</td>
+                        <td>@row.Sheet2Value.ToString("C2")</td>
+                        <td class="@(row.Difference == 0 ? "neutral" : row.Difference > 0 ? "positive" : "negative")">
+                            @row.Difference.ToString("C2")
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th>Total</th>
+                    <th>@Model.Result.TotalSheet1.ToString("C2")</th>
+                    <th>@Model.Result.TotalSheet2.ToString("C2")</th>
+                    <th class="@(Model.Result.TotalDifference == 0 ? "neutral" : Model.Result.TotalDifference > 0 ? "positive" : "negative")">
+                        @Model.Result.TotalDifference.ToString("C2")
+                    </th>
+                </tr>
+            </tfoot>
+        </table>
+    </section>
+}
