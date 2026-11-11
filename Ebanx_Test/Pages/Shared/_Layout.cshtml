@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Vendas Mais</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; color: #222; }
+        h1, h2, h3 { color: #1a1a1a; }
+        form { max-width: 640px; margin-bottom: 24px; }
+        form div { margin-bottom: 16px; }
+        label { display: block; margin-bottom: 6px; font-weight: 600; }
+        input[type=file] { width: 100%; }
+        button { background: #0078d4; border: none; color: white; padding: 10px 16px; font-size: 1rem; cursor: pointer; border-radius: 4px; }
+        button:hover { background: #005ea6; }
+        .result-panel, .error-panel, .success-panel { max-width: 860px; margin-top: 24px; padding: 16px; border-radius: 8px; }
+        .error-panel { background: #fdecea; color: #a80000; border: 1px solid #f5c2c0; }
+        .success-panel { background: #e6f7e6; color: #107c10; border: 1px solid #c7e4c7; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        th, td { padding: 12px 10px; border: 1px solid #d1d1d1; text-align: left; }
+        th { background: #f3f3f3; }
+        .positive { color: #107c10; font-weight: 700; }
+        .negative { color: #a80000; font-weight: 700; }
+        .neutral { color: #333; }
+        footer { margin-top: 36px; color: #555; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Comparador de Vendas</h1>
+    </header>
+    <main>
+        @RenderBody()
+    </main>
+    <footer>
+        <p>Envie duas planilhas em Excel para comparar as modalidades PIX, Crédito, Débito e Voucher.</p>
+    </footer>
+</body>
+</html>

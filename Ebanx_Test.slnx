@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="./Ebanx_Test/Ebanx_Test.csproj" />
+  <Project Path="./Ebanx_Test.Tests/Ebanx_Test.Tests.csproj" />
+</Solution>
