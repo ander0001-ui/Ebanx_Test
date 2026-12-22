@@ -74,4 +74,61 @@ public class BankServiceTests
 
         Assert.Contains("was not found", exception.Message);
     }
+    
+    public class IpkissLedgerServiceTests
+    {
+        [Fact]
+        public void Deposit_ShouldCreateAccountAndIncreaseBalance()
+        {
+            var ledger = new IpkissLedgerService();
+
+            var result = ledger.Deposit("100", 10);
+
+            Assert.Equal(10, result.Destination!.Balance);
+            Assert.True(ledger.TryGetBalance("100", out var balance));
+            Assert.Equal(10, balance);
+        }
+
+        [Fact]
+        public void Withdraw_ShouldUseAvailableBalance()
+        {
+            var ledger = new IpkissLedgerService();
+            ledger.Deposit("100", 10);
+
+            var result = ledger.Withdraw("100", 5);
+
+            Assert.Equal(5, result.Origin!.Balance);
+        }
+
+        [Fact]
+        public void Transfer_ShouldBeAtomicAndCreateDestination()
+        {
+            var ledger = new IpkissLedgerService();
+            ledger.Deposit("100", 10);
+
+            var result = ledger.Transfer("100", "300", 15);
+
+            Assert.Equal(0, result.Origin!.Balance);
+            Assert.Equal(10, result.Destination!.Balance);
+        }
+
+        [Fact]
+        public void MissingOrigin_ShouldThrow()
+        {
+            var ledger = new IpkissLedgerService();
+
+            Assert.Throws<KeyNotFoundException>(() => ledger.Withdraw("200", 10));
+        }
+
+        [Fact]
+        public void Reset_ShouldClearAccounts()
+        {
+            var ledger = new IpkissLedgerService();
+            ledger.Deposit("100", 10);
+
+            ledger.Reset();
+
+            Assert.False(ledger.TryGetBalance("100", out _));
+        }
+    }
 }

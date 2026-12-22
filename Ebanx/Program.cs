@@ -8,6 +8,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddSingleton<IAccountRepository, InMemoryAccountRepository>();
 builder.Services.AddSingleton<IBankService, BankService>();
+builder.Services.AddSingleton<IIpkissLedgerService, IpkissLedgerService>();
 
 var app = builder.Build();
 
